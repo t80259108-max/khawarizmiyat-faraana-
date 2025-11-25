@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>خوارزميات الفراعنة</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      direction: center;
+    }
+    /* شريط التنقل */
+    body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  text-align: center;  /* كل النصوص والعناوين في النص */
+}
+
+/* العناوين */
+h1, h2, h3 {
+  text-align: center !important; /* يخلي العنوان في النص غصب عن أي حاجة */
+  margin: 20px auto;
+}
+
+    .navbar {
+      background-color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-sizing: border-box;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar ul li {
+      display: inline;
+    }
+    .navbar ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .navbar ul li a:hover {
+      color: gold;
+    }
+    /* اللوجو */
+    .logo {
+      width: 60px;
+      height: 60px;
+    }
+    .style-link {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: black;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 22px;
+      font-family: 'Lateef', cursive;
+      transition: 0.3s;
+    }
+    .style-link:hover {
+      background-color: gold;
+      color: black;
+    }
+    .comment-input{
+        height: 40%;
+        width: 40%;
+        color: #062547;
+        font-family: 'Lateef', cursive;
+    }
+    .font {
+     
+      font-family: 'Lateef', cursive;
+      font-size: 50px;
+    }
+     .back-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #000;   /* أسود */
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background-color: gold;   /* لما تمرري يبقى دهبي */
+  color: black;             /* النص يتغير أسود */
+}
+</style>
+</head>
+
+<body>
+ <link href="https://fonts.googleapis.com/css2?family=Lateef&display=swap" rel="stylesheet">
+  <div class="navbar">
+    <img src="horas.jpg" alt="روبوت" class="logo">
+    <span class="navbar-title">خوارزميات الفراعنة</span>
+    <ul>
+      <li><a href="link.html">روابط</a></li>
+      <li><a href="media.html">صور وفيديوهات</a></li>
+      <li><a href="comments.html">تعليقاتكم</a></li>
+    </ul>
+  </div>
+  <br><br><br><br>
+  <br><br><br><br><br><br>
+<!-- نافذة التعليقات -->
+<div id="commentsPanel" class="font">
+  <h1>شاركنا رأيك ❤️✨</h1>
+  <input type="text" id="userName" placeholder="اكتب اسمك..." class="comment-input">
+  <input type="text" id="userComment" placeholder="اكتب تعليقك..." class="comment-input">
+  <button onclick="addComment()" class="style-link">إرسال</button>
+  <div id="commentsList" class="comments-list"></div>
+</div>
+
+<script>
+function toggleComments() {
+  const panel = document.getElementById("commentsPanel");
+  panel.style.display = panel.style.display === "none" ? "block" : "none";
+}
+
+function addComment() {
+  const name = document.getElementById("userName").value.trim();
+  const comment = document.getElementById("userComment").value.trim();
+
+  if(name === "" || comment === "") {
+    alert("من فضلك اكتب اسمك وتعليقك!");
+    return;
+  }
+
+  const div = document.createElement("div");
+  div.className = "comment-item";
+  div.innerHTML = `<strong>${name}:</strong> ${comment}`;
+  
+  // fade-in effect
+  div.style.opacity = 0;
+  document.getElementById("commentsList").appendChild(div);
+  
+  let op = 0;
+  const timer = setInterval(() => {
+    if(op >= 1) clearInterval(timer);
+    div.style.opacity = op;
+    op += 0.05;
+  }, 20);
+
+  document.getElementById("userName").value = "";
+  document.getElementById("userComment").value = "";
+}
+</script>
+<div style="text-align:center; margin: 50px 0;">
+  <a href="index.html" class="back-btn">الرجوع إلى الرئيسية</a>
+</div>
+</body>
+</html>
